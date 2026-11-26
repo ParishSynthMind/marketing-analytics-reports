@@ -2,6 +2,8 @@
 
 A scheduled Python job that pulls website traffic from **Google Analytics 4** (Data API), Google search performance from **Search Console** (Search Analytics API) and paid social results from **Meta Ads** (Marketing API insights), all read-only, into SQLite or Postgres. It works out the weekly numbers a business owner actually asks about, has Claude write a short plain-English summary from those numbers only (with a check that every figure in it exists in the data), and produces a PDF report plus a one-file HTML dashboard. If a source fails, comes back empty or stops syncing, it sends an alert instead of going quiet.
 
+**Status:** tested on a built-in mock of the GA4, Search Console and Meta Ads APIs, with a live Claude summary. It has not been connected to a real GA4, Search Console or Meta Ads account, so the real API calls are not proven live.
+
 ![Dashboard built from the demo data](media/dashboard.png)
 
 *The dashboard from the bundled demo data (a made-up desk shop, 13 weeks). The PDF carries the same numbers ([page 1](media/pdf-page1.png)). The summary at the top was written by Claude in a live run ([terminal capture](media/live-run.png)).*
